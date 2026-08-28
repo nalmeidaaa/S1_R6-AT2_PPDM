@@ -1,32 +1,31 @@
-import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
-import HomeScreen from "./src/screens/Home";
-import PosicaoGPS from "./src/screens/PosicaoGPS";
-import RedesScreen from "./src/screens/RedesWifi";
-
-const Stack = createNativeStackNavigator()
+import React, { useState } from 'react';
+import { StyleSheet, SafeAreaView, StatusBar } from 'react-native';
+import CameraScreen from './src/components/CameraScreen';
+import PreviewScreen from './src/components/PreviewScreen';
 
 export default function App() {
+  const [capturedPhoto, setCapturedPhoto] = useState(null);
+
   return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen
-          name="HomeScreen"
-          component={HomeScreen}
-          options={{ headerShown: false }}
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" />
+      {capturedPhoto ? (
+        <PreviewScreen
+          photoData={capturedPhoto}
+          onRetake={() => setCapturedPhoto(null)}
         />
-        <Stack.Screen
-          name="PosicaoGPS"
-          component={PosicaoGPS}
-          options={{ title: 'Posição atual' }}
+      ) : (
+        <CameraScreen
+          onPhotoTaken={(data) => setCapturedPhoto(data)}
         />
-        <Stack.Screen
-          name="RedesScreen"
-          component={RedesScreen}
-          options={{ title: 'Redes Wifi' }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+      )}
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+});
